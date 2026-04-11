@@ -1,0 +1,25 @@
+{
+  "name": "playwright-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test tests/uploadDownload.spec.js",
+    "smoke": "npx playwright test --grep @smoke",
+    "regression": "npx playwright test --reporter=line,allure-playwright",
+    "staplesRegression": "npx playwright test --grep @staples"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@azure/identity": "^4.13.1",
+    "@azure/playwright": "^1.1.4",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.3.3",
+    "allure-playwright": "^3.6.0",
+    "exceljs": "^4.4.0",
+    "typescript": "^6.0.2"
+  }
+}
