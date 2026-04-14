@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('test', async ({ page, context }) => {
+test('testStaples', async ({ page, context }) => {
   await page.goto('https://www.staples.com/');
 
   await page.locator(".required").waitFor();

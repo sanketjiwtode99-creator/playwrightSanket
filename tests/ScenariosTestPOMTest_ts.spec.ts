@@ -20,7 +20,7 @@ test(`registrationTest ${data.firstName}`, async ({page})=>
 
 )}
 
-customTest('registrationTest @smoke', async ({page, testDataForOrder})=>
+customTest('registrationTestScenario @smoke', async ({page, testDataForOrder})=>
     
 {
     await page.goto("https://rahulshettyacademy.com/client/#/auth/login");
