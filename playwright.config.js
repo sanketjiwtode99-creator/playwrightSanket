@@ -44,7 +44,13 @@ const config = ({
    browserName : 'chromium',
    headless : false,
    screenshot : 'on',
-   trace : 'retain-on-failure'
+   trace : 'retain-on-failure',
+   viewPort : null,
+   ignoreHTTPSErrors: true,
+   video : 'off'
+
+  //  ...devices['Iphone 15 Pro Max ']
+
 
   }
     },
