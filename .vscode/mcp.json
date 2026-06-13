@@ -1,0 +1,59 @@
+{
+  "servers": {
+    "playwright": {
+      "type": "stdio",
+      "sandboxEnabled": true,
+      "command": "npx",
+      "cwd": "${input:cwd}",
+      "args": [
+        "@playwright/mcp@0.0.70"
+      ],
+      "dev": {
+        "watch": "${input:watchFiles}",
+        "debug": {
+          "type": "node"
+        }
+      }
+    },
+    "playwrightSanket": {
+      "type": "stdio",
+      "sandboxEnabled": true,
+      "command": "npx",
+      "cwd": "${input:cwd}",
+      "args": [
+        "@playwright/mcp@0.0.70"
+      ],
+      "dev": {
+        "watch": [
+          "**",
+          "!node_modules/**",
+          "!dist/**",
+          "!build/**"
+        ],
+        "debug": {
+          "type": "node"
+        }
+      }
+    },
+    "playwright-test": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "playwright",
+        "run-test-mcp-server"
+      ]
+    }
+  },
+  "inputs": [
+    {
+      "id": "cwd",
+      "type": "promptString",
+      "description": "Working Directory"
+    },
+    {
+      "id": "watchFiles",
+      "type": "promptString",
+      "description": "Watch Files"
+    }
+  ]
+}

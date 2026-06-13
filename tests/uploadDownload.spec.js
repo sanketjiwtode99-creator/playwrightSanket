@@ -22,6 +22,16 @@ async function testExcel(excelPath, valueToChange, changedValue)
 
 }
 
+async function getValue(excelPath, rowNum, colNum) 
+{
+    const workbook = new ExcelJs.Workbook();
+    //read file
+    await workbook.xlsx.readFile(excelPath);
+    //read and select sheet
+    const worksheet = workbook.getWorksheet('Sheet1');
+    return worksheet.getRow(rowNum).getCell(colNum).value;
+}
+
 async function readExcel(worksheet, valueToChange)
 {
     let output = {row: -1, col: -1};
@@ -64,9 +74,7 @@ test('uploadDownloadTest', async({page})=>
         //verifying the changes in UI
         const textLocator=  page.getByText(textSearch);
         const expectedrow =  page.getByRole('row').filter({has: textLocator});
-        expect(expectedrow.locator("#cell-5-undefined")).toContainText("Sanket");
-
-        
+        expect(expectedrow.locator("#cell-5-undefined")).toContainText("Sanket");        
         expect(await download.failure()).toBeNull();
 
     }

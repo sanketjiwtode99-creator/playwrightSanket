@@ -56,7 +56,5 @@ test('valid login', async({page}) =>
     //to get all text (not synchronous)
     console.log(await textsProduct.allTextContents());
 
-
-
 }
 )
